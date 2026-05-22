@@ -1,5 +1,5 @@
 """
-ETL avec Redshift (classique) et S3 : crée un fichier CSV local, le charge dans S3, crée une table Redshift et importe les données.
+ETL  S3, posgresql 
 """
 from datetime import datetime
 import pandas as pd
