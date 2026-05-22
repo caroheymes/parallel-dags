@@ -159,12 +159,12 @@ Le pipeline repose sur les principes d'une architecture de données structurée 
 
 L'intégration des données finalisées de la couche Gold vers PostgreSQL s'effectue en deux étapes distinctes et complémentaires pour sécuriser les flux de données.
 
-### 🔧 La tâche `create_table_task` (Préparation)
+### La tâche `create_table_task` (Préparation)
 * **Objectif :** Garantir l'existence de la structure d'accueil.
 * **Mécanisme :** Exécution d'une instruction SQL `CREATE TABLE IF NOT EXISTS`. 
 * **Importance :** Cette étape définit explicitement le schéma cible (noms des colonnes, types de données comme `FLOAT`, `INTEGER`, `TIMESTAMP` ou `VARCHAR`) et configure les clés primaires auto-incrémentées (`SERIAL PRIMARY KEY`). Elle évite tout plantage lié à une absence de table lors de la phase d'insertion.
 
-### 🚀 La tâche `load_to_postgres_task` (Chargement Massif)
+### La tâche `load_to_postgres_task` (Chargement Massif)
 * **Objectif :** Insérer efficacement de gros volumes de données.
 * **Mécanisme :** Utilisation d'un opérateur personnalisé exécutant la commande native PostgreSQL `COPY ... FROM STDIN WITH CSV HEADER`.
 * **Importance :** Contrairement à l'utilisation répétée de requêtes `INSERT INTO` ligne par ligne (qui génère un coût réseau et de transaction élevé), la commande `COPY` diffuse le contenu du fichier CSV Gold en un seul bloc dans la base de données. C'est la méthode recommandée en ingénierie des données pour optimiser les performances de chargement.
@@ -203,6 +203,5 @@ aws s3 rb s3://$BUCKET_NAME --profile $PROFILE
 ```
 
 
-Tu n'as plus qu'à télécharger ce fichier et à le placer à la racine de ton projet Git !
 
 ```
